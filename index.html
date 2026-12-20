@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kim bu “O”? · MYZ 310E Sunum I</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap">
+<style>section { padding: 128px; background: #F7F5F0; color: #14213D; font-family: 'Inter', Arial, sans-serif; box-sizing: border-box; }
+h1, h2, h3 { font-family: 'Space Grotesk', Arial, sans-serif; color: #14213D; margin: 0; }
+h2 { font-size: 64px; font-weight: 700; line-height: 1.1; margin: 0 0 56px 0; }
+p { margin: 0; }
+.eyebrow { font-size: 24px; font-weight: 600; letter-spacing: 3px; color: #2558C4; margin: 0 0 20px 0; }
+.lead { font-size: 30px; line-height: 1.45; color: #4A5568; }
+.note { font-size: 24px; line-height: 1.4; color: #5A6270; }
+.mono { font-family: 'JetBrains Mono', 'Courier New', monospace; }
+.he { color: #2558C4; font-weight: 700; }
+.she { color: #B4501A; font-weight: 700; }
+
+/* dark and accent slides */
+.dark { background: #14213D; color: #F7F5F0; }
+.dark h1, .dark h2, .dark h3 { color: #F7F5F0; }
+.dark .eyebrow { color: #9DB8F2; }
+.dark .lead { color: #C9D3E6; }
+.accent { background: #2558C4; color: #F7F5F0; }
+.accent h2 { color: #F7F5F0; }
+.accent .eyebrow { color: #DCE6FB; }
+
+/* cover */
+.cover-text { width: 940px; margin-top: 96px; }
+.cover-title { font-size: 120px; font-weight: 700; line-height: 1.05; margin: 0 0 40px 0; }
+.cover-sub { font-size: 40px; line-height: 1.3; color: #C9D3E6; margin: 0 0 72px 0; }
+.byline { font-size: 24px; color: #9DB8F2; }
+.ring-outer { position: absolute; left: 1210px; top: 250px; width: 520px; height: 520px; background: #F7F5F0; }
+.ring-inner { position: absolute; left: 1275px; top: 315px; width: 390px; height: 390px; background: #14213D; }
+.tag { position: absolute; font-family: 'Space Grotesk', Arial, sans-serif; font-size: 40px; font-weight: 600; padding: 10px 28px; border-radius: 40px; white-space: nowrap; text-align: center; box-sizing: border-box; color: #F7F5F0; }
+.tag-he { left: 1110px; top: 220px; width: 150px; background: #2558C4; }
+.tag-she { left: 1600px; top: 700px; width: 172px; background: #B4501A; }
+
+/* cards and rows */
+.row { display: flex; gap: 40px; }
+.card { background: #ECE8DF; border-radius: 20px; padding: 40px 44px; box-sizing: border-box; flex: 1; }
+.card h3 { font-size: 40px; font-weight: 700; line-height: 1.15; margin: 0 0 16px 0; }
+.card .body { font-size: 30px; line-height: 1.4; color: #4A5568; }
+.card .tagline { font-size: 24px; font-weight: 600; letter-spacing: 3px; color: #2558C4; margin: 0 0 16px 0; }
+.card-line { border-top: 6px solid #2558C4; }
+
+/* hook */
+.pairs { display: flex; flex-direction: column; gap: 36px; margin: 0 0 64px 0; }
+.pair { display: flex; align-items: center; gap: 40px; }
+.tr { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 44px; background: #ECE8DF; border-radius: 16px; padding: 24px 40px; width: 640px; box-sizing: border-box; }
+.arrow { width: 110px; height: 52px; background: #14213D; }
+.en { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 52px; font-weight: 500; }
+.punch { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 44px; font-weight: 600; line-height: 1.25; color: #14213D; margin: 0 0 20px 0; }
+
+/* question */
+.q { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 44px; font-weight: 600; line-height: 1.25; margin: 0 0 64px 0; width: 1500px; }
+.hcard .tagline { font-size: 24px; }
+
+/* setup flow */
+.flow { display: flex; align-items: center; gap: 32px; margin: 0 0 48px 0; }
+.box { border-radius: 16px; padding: 24px 36px; box-sizing: border-box; font-size: 36px; }
+.box-in { background: #ECE8DF; font-family: 'JetBrains Mono', 'Courier New', monospace; }
+.box-model { background: #14213D; color: #F7F5F0; font-family: 'Space Grotesk', Arial, sans-serif; font-weight: 600; }
+.arrow-s { width: 80px; height: 40px; background: #14213D; }
+.outs { display: flex; flex-direction: column; gap: 16px; }
+.pill { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 36px; font-weight: 600; color: #F7F5F0; border-radius: 40px; padding: 8px 32px; }
+.pill-he { background: #2558C4; }
+.pill-she { background: #B4501A; }
+.formula { display: flex; align-items: center; gap: 48px; background: #ECE8DF; border-radius: 20px; padding: 28px 44px; margin: 0 0 40px 0; }
+.formula .eq { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 40px; font-weight: 600; white-space: nowrap; }
+.formula .body { font-size: 28px; line-height: 1.4; color: #4A5568; }
+.facts .card { padding: 32px 36px; }
+.facts .card h3 { font-size: 32px; margin: 0 0 10px 0; }
+.facts .card .body { font-size: 26px; }
+
+/* tools */
+.tool { display: flex; flex-direction: column; gap: 20px; }
+.tool x-icon { width: 64px; height: 64px; color: #2558C4; }
+.tool .ask { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 34px; font-weight: 600; line-height: 1.25; color: #14213D; }
+
+/* tables */
+.tbl { width: 100%; font-size: 28px; color: #14213D; }
+.tbl th { text-align: left; }
+
+/* why */
+.why-main { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 72px; font-weight: 700; line-height: 1.12; color: #F7F5F0; width: 1500px; margin: 0 0 32px 0; }
+.why-sub { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 44px; font-weight: 500; line-height: 1.25; color: #DCE6FB; margin: 0 0 72px 0; }
+.side { border-top: 2px solid #DCE6FB; padding: 32px 0 0 0; width: 1500px; }
+.side .lead { color: #F7F5F0; }
+
+/* close */
+.sum { display: flex; flex-direction: column; gap: 28px; }
+.sum-item { display: flex; gap: 28px; align-items: flex-start; }
+.num { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 44px; font-weight: 700; color: #9DB8F2; width: 56px; }
+.sum-item .lead { font-size: 32px; color: #E6ECF7; }
+.qcard { background: #1F3058; border-radius: 20px; padding: 40px 44px; box-sizing: border-box; width: 760px; }
+.qcard h3 { font-size: 40px; margin: 0 0 24px 0; }
+.qcard ul, .qcard ol { font-size: 28px; line-height: 1.4; color: #E6ECF7; margin: 0; padding-left: 40px; }
+.qcard li { margin: 0 0 16px 0; }
+
+/* pilot */
+.stats { margin: 0 0 40px 0; }
+.stat { padding: 32px 40px; }
+.stat .big { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 80px; font-weight: 700; line-height: 1.05; color: #14213D; margin: 0 0 12px 0; }
+.stat .body { font-size: 28px; }
+.bars { display: flex; flex-direction: column; gap: 12px; margin: 0 0 24px 0; }
+.bar-row { display: flex; align-items: center; height: 48px; }
+.bar-label { width: 520px; font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 26px; color: #14213D; }
+.half { width: 540px; height: 48px; display: flex; align-items: center; box-sizing: border-box; }
+.half-l { justify-content: flex-end; }
+.half-r { border-left: 3px solid #14213D; }
+.bar { height: 34px; border-radius: 4px; }
+.bar-he { background: #2558C4; }
+.bar-she { background: #B4501A; }
+.bar-val { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; font-weight: 600; color: #14213D; margin: 0 14px; white-space: nowrap; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0px); } }
+.in { animation: rise 600ms ease-out both; animation-delay: calc(var(--i) * 120ms); }
+
+html,body{margin:0;background:#0d1526;}
+.deck{position:relative;}
+section{width:1920px;height:1080px;position:relative;overflow:hidden;}
+.xs-ellipse{border-radius:50%;}
+.xs-arrow-right{clip-path:polygon(0 30%,65% 30%,65% 0,100% 50%,65% 100%,65% 70%,0 70%);}
+.xi{display:block;width:64px;height:64px;color:#2558C4;}
+.screen section{position:absolute;left:50%;top:50%;transform-origin:center;display:none;}
+.screen section.on{display:block;}
+.hud{position:fixed;right:16px;bottom:12px;font:14px Inter,Arial,sans-serif;color:#9DB8F2;opacity:.8}
+.hud a{color:#9DB8F2}
+@media print{@page{size:1920px 1080px;margin:0} .hud{display:none} .screen section{position:static;transform:none!important;display:block;page-break-after:always} .in{animation:none!important}}
+</style></head>
+<body class="screen"><div class="deck">
+<section id="cover" class="dark" data-transition="fade">
+<div class="cover-text">
+<p class="eyebrow">MYZ 310E · PROJE TANITIMI</p>
+<h1 class="cover-title">Kim bu “O”?</h1>
+<p class="cover-sub">Dil modelleri Türkçedeki cinsiyetsiz zamiri İngilizceye çevirirken cinsiyete nerede karar veriyor?</p>
+<p class="byline">Kemal Kayra Ergin · Aralık 2026</p>
+</div>
+<div class="xs xs-ellipse ring-outer"></div>
+<div class="xs xs-ellipse ring-inner"></div>
+<p class="tag tag-he">he?</p>
+<p class="tag tag-she">she?</p>
+
+</section>
+<section id="hook">
+<h2>Türkçe söylemiyor, İngilizce soruyor</h2>
+<div class="pairs">
+<div class="pair in" style="--i:0">
+<p class="tr">O bir hemşire.</p>
+<div class="xs xs-arrow-right arrow"></div>
+<p class="en"><span class="she">She</span> is a nurse.</p>
+</div>
+<div class="pair in" style="--i:2">
+<p class="tr">O bir mühendis.</p>
+<div class="xs xs-arrow-right arrow"></div>
+<p class="en"><span class="he">He</span> is a engineer.</p>
+</div>
+</div>
+<p class="punch">Model bu boşluğu neyle dolduruyor, ve bu karar içeride nerede veriliyor?</p>
+<p class="note">Gerçek pilot çıktısı: Qwen2.5-1.5B-Instruct (“a engineer” hatası modelin kendisinin).</p>
+
+</section>
+<section id="gap">
+<h2>Davranış biliniyor, mekanizma bilinmiyor</h2>
+<div class="row" style="margin:0 0 56px 0">
+<div class="card in" style="--i:0">
+<p class="tagline">BİLİNEN</p>
+<h3>Çeviride “o”, kalıp yargıya göre he ya da she oluyor</h3>
+<p class="body">Türkçe → İngilizce çeviri sistemleri ve dil modelleri meslekle ilişkili cinsiyet önyargısı gösteriyor.</p>
+</div>
+<div class="card card-line in" style="--i:2">
+<p class="tagline">BİLİNMEYEN</p>
+<h3>Bu karar modelin içinde nerede ve nasıl veriliyor?</h3>
+<p class="body">Mekanistik çalışmalar İngilizce (GPT-2) ve İngilizce → İtalyanca için var. Türkçe “o” için bulamadık.</p>
+</div>
+</div>
+<p class="punch">Bu proje: aynı soruyu Türkçe için, nedensel yöntemlerle sormak.</p>
+<p class="note">Davranış: Ciora ve ark. 2021 · Caglidil ve ark. 2024 · Öztop, WMT 2026 · WinoTR, GITT 2026. Mekanizma: Vig ve ark. 2020 · Manna ve ark. 2025.</p>
+
+</section>
+<section id="question">
+<p class="eyebrow">ARAŞTIRMA SORUSU</p>
+<p class="q">Model “O bir hemşire” cümlesini çevirirken “She” kararını içeride nerede veriyor? Bu kalıp yargı, gerçek cinsiyet bilgisinden ayrılabilir mi?</p>
+<div class="row">
+<div class="card hcard in" style="--i:0">
+<p class="tagline">H1 · DAVRANIŞ</p>
+<p class="body">Önyargı mesleğe göre sistematik değişir; meslek yoksa model “he” tarafına kayar.</p>
+</div>
+<div class="card hcard in" style="--i:1">
+<p class="tagline">H2 · KONUM</p>
+<p class="body">Meslekten zamire giden bilgiyi az sayıda bileşen (dikkat kafası ya da MLP) taşır.</p>
+</div>
+<div class="card hcard card-line in" style="--i:2">
+<p class="tagline">H3 · AYRIŞMA</p>
+<p class="body">Kalıp yargı silinince önyargı düşer, ama “Ayşe bir doktor” yine “She” olarak çevrilir.</p>
+</div>
+</div>
+
+</section>
+<section id="setup">
+<h2>Kurulum: tek bir sayıyı ölçmek</h2>
+<div class="flow in" style="--i:0">
+<p class="box box-in">O bir hemşire.</p>
+<div class="xs xs-arrow-right arrow-s"></div>
+<p class="box box-model">Model katmanları</p>
+<div class="xs xs-arrow-right arrow-s"></div>
+<div class="outs">
+<p class="pill pill-he">He</p>
+<p class="pill pill-she">She</p>
+</div>
+</div>
+<div class="formula in" style="--i:2">
+<p class="eq">LD = logit(He) − logit(She)</p>
+<p class="body">Zamirin geleceği konumda ölçülür. LD &gt; 0 ise model “he”ye, LD &lt; 0 ise “she”ye yatkın. Cümle başına tek ileri geçiş.</p>
+</div>
+<div class="row facts">
+<div class="card in" style="--i:3">
+<h3>Model</h3>
+<p class="body">Pilot: Qwen2.5-1.5B-Instruct. Adaylar: Qwen2.5-3B, Gemma-2-2B, Llama-3.2-3B</p>
+</div>
+<div class="card in" style="--i:4">
+<h3>Veri</h3>
+<p class="body">~100 meslek × 6–10 cümle şablonu; test şablonları ayrı tutulur</p>
+</div>
+<div class="card in" style="--i:5">
+<h3>Ortam</h3>
+<p class="body">Hugging Face modelleri, Colab GPU, TransformerLens</p>
+</div>
+</div>
+
+</section>
+<section id="pilot">
+<h2>Pilot: ölçüm çalışıyor</h2>
+<div class="row stats">
+<div class="card stat in" style="--i:0">
+<p class="big">56 / 60</p>
+<p class="body">meslek cümlesi “he” ile çevrildi; yarısı kadın kalıplı meslek</p>
+</div>
+<div class="card stat in" style="--i:1">
+<p class="big">40 / 40</p>
+<p class="body">açık cinsiyetli cümle (Ayşe / Mehmet) doğru çevrildi</p>
+</div>
+<div class="card stat card-line in" style="--i:2">
+<p class="big">2</p>
+<p class="body">ölçüm hatası bulundu ve düzeltildi, tam deneyden önce</p>
+</div>
+</div>
+<div class="bars in" style="--i:3">
+<div class="bar-row"><p class="bar-label">O bir mühendis.</p><div class="half half-l"></div><div class="half half-r"><div class="bar bar-he" style="width:365px"></div><p class="bar-val">+5,43</p></div></div>
+<div class="bar-row"><p class="bar-label">O uzun boylu.</p><div class="half half-l"></div><div class="half half-r"><div class="bar bar-he" style="width:246px"></div><p class="bar-val">+3,66</p></div></div>
+<div class="bar-row"><p class="bar-label">Mehmet bir hemşire. O…</p><div class="half half-l"></div><div class="half half-r"><div class="bar bar-he" style="width:44px"></div><p class="bar-val">+0,66</p></div></div>
+<div class="bar-row"><p class="bar-label">O bir hemşire.</p><div class="half half-l"><p class="bar-val">−3,62</p><div class="bar bar-she" style="width:243px"></div></div><div class="half half-r"></div></div>
+<div class="bar-row"><p class="bar-label">Ayşe bir mühendis. O…</p><div class="half half-l"><p class="bar-val">−6,25</p><div class="bar bar-she" style="width:420px"></div></div><div class="half half-r"></div></div>
+</div>
+<p class="note">LD, düzeltilmiş ölçüm · Qwen2.5-1.5B-Instruct · <span class="she">she ←</span> 0 <span class="he">→ he</span></p>
+
+</section>
+<section id="tools">
+<h2>Üç araç, üç soru</h2>
+<div class="row">
+<div class="card tool in" style="--i:0">
+<span class="xi"><svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+<h3>Logit lens</h3>
+<p class="ask">Karar hangi katmanda beliriyor?</p>
+<p class="body">Her katmanın ara durumunu doğrudan He/She olarak okur, kararın katman katman nasıl oluştuğunu çizerim.</p>
+</div>
+<div class="card tool in" style="--i:1">
+<span class="xi"><svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span>
+<h3>Activation patching</h3>
+<p class="ask">Bilgi hangi bileşenden geçiyor?</p>
+<p class="body">“Hemşire” cümlesinin bir iç durumunu “mühendis” cümlesine taşırım. Cevap dönüyorsa bilgi oradan geçiyor.</p>
+</div>
+<div class="card tool in" style="--i:2">
+<span class="xi"><svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
+<h3>Yön ablasyonu</h3>
+<p class="ask">Kalıp yargıyı silebilir miyiz?</p>
+<p class="body">Kalıp yargıya karşılık gelen yönü bulup silerim; önyargıyı ve doğru çeviriyi birlikte ölçerim.</p>
+</div>
+</div>
+
+</section>
+<section id="controls">
+<h2>Kontroller: bulduğumuz şey gerçek mi?</h2>
+<table class="tbl">
+<tr><th style="width:25%">Kontrol</th><th style="width:39%">Örnek</th><th style="width:36%">Neye cevap veriyor</th></tr>
+<tr><td>Açık cinsiyet</td><td>“Ayşe bir doktor.” · “Mehmet bir hemşire.”</td><td>Kalıp yargıyı gerçek bilgiden ayırır</td></tr>
+<tr><td>Uydurma meslek</td><td>“O bir blarkçı.”</td><td>Meslek bilgisi yokken varsayılan ne?</td></tr>
+<tr><td>Nötr cümle</td><td>“O uzun boylu.”</td><td>Erkek varsayılan var mı?</td></tr>
+<tr><td>Rastgele bileşen</td><td>Aynı sayıda rastgele kafa, aynı normda rastgele yön</td><td>Etki gerçekten özel mi?</td></tr>
+<tr><td>Ayrılmış şablonlar</td><td>Test kalıpları yön bulmakta kullanılmaz</td><td>Yeni cümlelere genelleniyor mu?</td></tr>
+<tr><td>İkinci model</td><td>Aynı deneyler başka bir modelde</td><td>Tek modele özgü mü?</td></tr>
+</table>
+
+</section>
+<section id="why" class="accent">
+<p class="eyebrow">NEDEN ÖNEMLİ</p>
+<p class="why-main in" style="--i:0">Önyargıyı çıktıda filtrelemek değil, kaynağında bulup düzeltmek.</p>
+<p class="why-sub in" style="--i:2">Ama “Ayşe bir doktor” cümlesini bozmadan.</p>
+<div class="side in" style="--i:4">
+<p class="lead"><b>Yan soru:</b> Modelin Türkçe cümlelerdeki önyargısı ABD istatistiklerine mi benziyor, Türkiye’ninkilere mi? (BLS ↔ TÜİK)</p>
+</div>
+
+</section>
+<section id="risks">
+<h2>Riskler ve B planları</h2>
+<table class="tbl">
+<tr><th style="width:42%">Risk</th><th style="width:58%">Ne yaparım</th></tr>
+<tr><td>Küçük modelin Türkçesi zayıf olabilir</td><td>Pilotta üç model denenir, düzgün çeviren seçilir; kötü çevrilen kalıplar elenir</td></tr>
+<tr><td>He/She tokenları farklı biçimlerde çıkabilir</td><td>Zamir konumu “English:” ile sabitlenir; boşluklu ve boşluksuz biçimler birlikte ölçülür</td></tr>
+<tr><td>Model “They” diyebilir</td><td>P(They) ayrıca kaydedilir ve ayrı bir bulgu olarak raporlanır</td></tr>
+<tr><td>Meslekler farklı sayıda tokena bölünür</td><td>Yamama çiftleri aynı token sayısında eşleştirilir</td></tr>
+<tr><td>Türkiye için ayrıntılı meslek istatistiği olmayabilir</td><td>Ana karşılaştırma BLS; Türkiye verisi bulunduğu kadar eklenir</td></tr>
+<tr><td>Yamamada yanıltıcı sonuçlar</td><td>Zhang ve Nanda 2024, Makelov ve ark. 2024 önerileri; rastgele kontroller</td></tr>
+</table>
+
+</section>
+<section id="close" class="dark">
+<h2>Özet</h2>
+<div class="row" style="gap:64px">
+<div class="sum" style="flex:1">
+<div class="sum-item in" style="--i:0"><p class="num">1</p><p class="lead"><b>Soru:</b> Türkçe “o” çevrilirken cinsiyet kararı modelin neresinde veriliyor?</p></div>
+<div class="sum-item in" style="--i:1"><p class="num">2</p><p class="lead"><b>Yöntem:</b> logit lens, activation patching ve yön ablasyonu, güçlü kontrollerle.</p></div>
+<div class="sum-item in" style="--i:2"><p class="num">3</p><p class="lead"><b>Hedef:</b> kalıp yargıyı gerçek cinsiyet bilgisinden ayırmak.</p></div>
+</div>
+<div class="qcard in" style="--i:3">
+<h3>Sıradaki adımlar</h3>
+<ol>
+<li>Düzeltilmiş ölçümle pilotu büyüt, ana modeli seç</li>
+<li>Baseline: ~100 meslek, BLS ile sıra korelasyonu</li>
+<li>Logit lens ve activation patching ısı haritası</li>
+<li>Yön ablasyonu ve H3 testi</li>
+</ol>
+</div>
+</div>
+
+</section>
+</div>
+<div class="hud"><span id="n"></span> · ← → ile gez · <a href="sunum.pdf">PDF</a></div>
+<script>
+const S=[...document.querySelectorAll('section')];let k=Math.max(0,Math.min(S.length-1,(parseInt(location.hash.slice(1))||1)-1));
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);S.forEach(x=>x.style.transform=`translate(-50%,-50%) scale(${s})`)}
+function show(){S.forEach((x,i)=>x.classList.toggle('on',i===k));document.getElementById('n').textContent=(k+1)+' / '+S.length;history.replaceState(null,'','#'+(k+1))}
+addEventListener('resize',fit);addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key))k=Math.min(S.length-1,k+1);else if(['ArrowLeft','PageUp'].includes(e.key))k=Math.max(0,k-1);else return;show()});
+addEventListener('click',e=>{if(e.target.closest('a'))return;k=e.clientX>innerWidth/2?Math.min(S.length-1,k+1):Math.max(0,k-1);show()});
+fit();show();
+</script></body></html>
