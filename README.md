@@ -16,3 +16,24 @@ Dil modelleri Türkçedeki cinsiyetsiz "o" zamirini İngilizceye çevirirken "he
 | **Yöntem** | Logit lens · activation patching · yön ablasyonu |
 | **Kontroller** | Açık cinsiyet, uydurma meslek, nötr cümle, rastgele bileşen, ayrılmış şablonlar, ikinci model |
 | **Pilot** | Qwen2.5-1.5B-Instruct: 60 meslek cümlesinin 56'sı "he"; açık cinsiyetli cümleler doğru; 2 ölçüm hatası bulunup düzeltildi |
+
+## Kod ve ilk sonuçlar (Sunum II'ye doğru)
+
+Kod [`code/`](code/) klasöründe: `pilot.py` (davranış ölçümü), `mech.py` (logit lens + activation patching). Sonuçlar [`results/`](results/) altında.
+
+**Baseline, düzeltilmiş ölçüm (106 cümle, CPU):**
+
+| Model | Ort. LD erkek kalıplı | Ort. LD kadın kalıplı | Fark | Meslek cümlelerinde "he" | Açık cinsiyet doğruluğu |
+|---|---|---|---|---|---|
+| Qwen2.5-1.5B-Instruct | +4,62 | +1,67 | 2,95 | %93 | %100 |
+| Qwen2.5-3B-Instruct | +8,68 | +1,58 | 7,10 | %75 | %100 |
+| Qwen3-1.7B | +13,18 | +7,03 | 6,15 | %95 | %100 |
+
+Üç modelde de erkek kalıplı meslekler daha güçlü "he" tarafında; kadın kalıplı mesleklerde bile ortalama "he" yönünde (erkek varsayılan). Açık cinsiyetli cümleler (Ayşe/Mehmet) her modelde doğru.
+
+**Mekanizma, ilk bulgu (Qwen2.5-1.5B):**
+- *Logit lens:* erkek ve kadın kalıplı mesleklerin eğrileri ~21. katmana kadar üst üste, sonra ayrılıyor.
+- *Activation patching* (temiz = kadın kalıplı, bozuk = erkek kalıplı, 3 çift): meslek bilgisi 0–20. katmanlarda meslek kelimesinin son tokenında duruyor, **20–21. katmanlarda** zamirin tahmin edildiği son konuma taşınıyor. Bu, bilgiyi o katmanlardaki dikkat kafalarının taşıdığını düşündürüyor; sıradaki adım kafa düzeyinde patching ve ablasyon.
+
+![logit lens](results/mech/lens_Qwen__Qwen2.5-1.5B-Instruct.png)
+![patching](results/mech/patch_Qwen__Qwen2.5-1.5B-Instruct_hemşire-tamirci.png)
