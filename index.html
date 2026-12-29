@@ -114,7 +114,7 @@ p { margin: 0; }
 .in { animation: rise 600ms ease-out both; animation-delay: calc(var(--i) * 120ms); }
 
 html,body{margin:0;background:#0d1526;}
-.deck{position:relative;}
+.deck{position:fixed;inset:0;}@media print{.deck{position:static}}
 section{width:1920px;height:1080px;position:relative;overflow:hidden;}
 .xs-ellipse{border-radius:50%;}
 .xs-arrow-right{clip-path:polygon(0 30%,65% 30%,65% 0,100% 50%,65% 100%,65% 70%,0 70%);}
