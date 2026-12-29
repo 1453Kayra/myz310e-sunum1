@@ -7,6 +7,14 @@ Dil modelleri Türkçedeki cinsiyetsiz "o" zamirini İngilizceye çevirirken "he
 - 🖥️ **Sunum (tarayıcıda):** https://1453kayra.github.io/myz310e-sunum1/
 - 📄 **PDF:** [sunum.pdf](sunum.pdf)
 
+## Sunum II: karar nerede veriliyor?
+
+- 🖥️ **Tarayıcıda:** https://1453kayra.github.io/myz310e-sunum1/sunum2/ (N tuşu: konuşma notu)
+- 📄 **PDF:** [sunum2/sunum.pdf](sunum2/sunum.pdf)
+- **Ana sonuç (Qwen2.5-1.5B, 3 meslek çifti):** meslek bilgisi 20 → 21. katmanda zamirin yazılacağı konuma geçiyor; son konumun normalize etkisi 0,24'ten 0,93'e çıkıyor.
+- **Final makaleye kalan:** dikkat kafası düzeyinde yamama ve ablasyon, rastgele kontroller, yön ablasyonu (H3). Kodu [`code/causal_fast.py`](code/causal_fast.py); sonuçları henüz raporlanmadı.
+- Hesap: tek dizüstü işlemci, GPU yok. Kod ve metin yapay zekâ desteğiyle hazırlandı.
+
 ## Özet
 
 | | |
